@@ -15,7 +15,8 @@ services:
     build: ./ui-tareas
     container_name: tareas-front
     ports:
-      - "8080:80"
+      - "8081:80"
+
     depends_on:
       - backend
     networks:

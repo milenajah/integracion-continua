@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        GITHUB_CRED = 'github-token'
+        GITHUB_CRED = 'Mi-github-token'
     }
 
     stages {
@@ -12,7 +12,7 @@ pipeline {
                 echo "Clonando repositorio..."
                 git branch: 'main',
                     credentialsId: env.GITHUB_CRED,
-                    url: 'https://github.com/Ligney/integracion-continua.git'
+                    url: 'https://github.com/milenajah/integracion-continua.git'
             }
         }
 
@@ -62,6 +62,17 @@ pipeline {
                 sh 'docker images'
             }
         }
+
+        stage('Tests y Cobertura') {
+            steps {
+                dir('api-tareas') {
+                    sh 'coverage run -m pytest'
+                    sh 'coverage report --fail-under=80'
+                    sh 'coverage html'
+                }
+            }
+        }
+
     }
 
     post {
